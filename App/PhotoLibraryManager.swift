@@ -48,12 +48,14 @@ class PhotoLibraryManager {
   func loadPhotos(albumID: String?, count: Int = 60) async -> [UIImage] {
     let fetchResult: PHFetchResult<PHAsset>
 
+    let imageOnlyOpts = PHFetchOptions()
+    imageOnlyOpts.predicate = NSPredicate(format: "mediaType == %d", PHAssetMediaType.image.rawValue)
+
     if let id = albumID, let collection = albums.first(where: { $0.id == id })?.collection {
-      fetchResult = PHAsset.fetchAssets(in: collection, options: nil)
+      fetchResult = PHAsset.fetchAssets(in: collection, options: imageOnlyOpts)
     } else {
-      let opts = PHFetchOptions()
-      opts.sortDescriptors = [NSSortDescriptor(key: "creationDate", ascending: false)]
-      fetchResult = PHAsset.fetchAssets(with: .image, options: opts)
+      imageOnlyOpts.sortDescriptors = [NSSortDescriptor(key: "creationDate", ascending: false)]
+      fetchResult = PHAsset.fetchAssets(with: .image, options: imageOnlyOpts)
     }
 
     let total = fetchResult.count
