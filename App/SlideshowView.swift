@@ -59,6 +59,9 @@ struct SlideshowView: View {
     .onDisappear {
       UIApplication.shared.isIdleTimerDisabled = false
     }
+    .onTapGesture(count: 2) {
+      withAnimation(.easeInOut(duration: 1.5)) { advance() }
+    }
     .onTapGesture {
       withAnimation(.easeInOut(duration: 0.2)) { showControls.toggle() }
     }
