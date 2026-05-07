@@ -22,6 +22,9 @@ struct SlideshowView: View {
   @State private var showControls = false
   @State private var transitionToken = 0
   @State private var viewSize: CGSize = UIScreen.main.bounds.size
+  @State private var backImage: UIImage? = nil
+  @State private var frontImage: UIImage? = nil
+  @State private var frontOpacity: Double = 1.0
 
   var body: some View {
     GeometryReader { geo in
@@ -60,7 +63,7 @@ struct SlideshowView: View {
       UIApplication.shared.isIdleTimerDisabled = false
     }
     .onTapGesture(count: 2) {
-      withAnimation(.easeInOut(duration: 1.5)) { advance() }
+      advance()
     }
     .onTapGesture {
       withAnimation(.easeInOut(duration: 0.2)) { showControls.toggle() }
@@ -69,9 +72,7 @@ struct SlideshowView: View {
     .task {
       try? await Task.sleep(for: .seconds(Double(settings.slideDuration.rawValue)))
       while !Task.isCancelled {
-        await MainActor.run {
-          withAnimation(.easeInOut(duration: 1.5)) { advance() }
-        }
+        await MainActor.run { advance() }
         try? await Task.sleep(for: .seconds(Double(settings.slideDuration.rawValue)))
       }
     }
@@ -98,13 +99,23 @@ struct SlideshowView: View {
   }
 
   private func singlePhotoView(geo: GeometryProxy) -> some View {
-    Image(uiImage: photos[currentIndex])
-      .resizable()
-      .scaledToFill()
-      .frame(width: geo.size.width, height: geo.size.height)
-      .clipped()
-      .id(transitionToken)
-      .transition(.opacity)
+    ZStack {
+      if let back = backImage {
+        Image(uiImage: back)
+          .resizable()
+          .scaledToFill()
+          .frame(width: geo.size.width, height: geo.size.height)
+          .clipped()
+      }
+      if let front = frontImage {
+        Image(uiImage: front)
+          .resizable()
+          .scaledToFill()
+          .frame(width: geo.size.width, height: geo.size.height)
+          .clipped()
+          .opacity(frontOpacity)
+      }
+    }
   }
 
   private func mosaicView(geo: GeometryProxy) -> some View {
@@ -170,11 +181,23 @@ struct SlideshowView: View {
     }
   }
 
+  private func advanceSingle() {
+    guard !photos.isEmpty else { return }
+    let nextIndex = (currentIndex + 1) % photos.count
+    backImage = frontImage
+    frontImage = photos[nextIndex]
+    frontOpacity = 0
+    currentIndex = nextIndex
+    withAnimation(.linear(duration: 2.0)) {
+      frontOpacity = 1.0
+    }
+  }
+
   private func advance() {
     transitionToken += 1
     guard !photos.isEmpty else { return }
     if settings.displayMode == .single {
-      currentIndex = (currentIndex + 1) % photos.count
+      advanceSingle()
     } else {
       updateMosaic()
     }
@@ -231,6 +254,8 @@ struct SlideshowView: View {
       photos = loaded
       if !loaded.isEmpty {
         currentIndex = Int.random(in: 0..<loaded.count)
+        frontImage = loaded[currentIndex]
+        frontOpacity = 1.0
         updateMosaic()
       }
       isLoading = false
