@@ -12,6 +12,7 @@ This folder adds a browser-based PWA edition of Photo Frame. It can live beside 
 - Photos and settings are stored locally in the browser using IndexedDB and local storage
 - Cached app shell and previously imported photos work without an internet connection
 - Installable on supported browsers, including iPhone and iPad from Safari's Share menu
+- Automatically follows the device light/dark appearance setting (including changes while the app is open)
 - Uses the Screen Wake Lock API where the browser supports it
 
 ## Publish on GitHub Pages

@@ -164,3 +164,68 @@ button { -webkit-tap-highlight-color: transparent; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }
+
+
+/* Follow the device's appearance setting automatically. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --ink: #edf0e7;
+    --muted: #aab09f;
+    --soft-muted: #858d7b;
+    --paper: #151812;
+    --card: #20241e;
+    --line: #373d31;
+    --olive: #9baa7d;
+    --olive-dark: #c0cda0;
+    --olive-pale: #303a29;
+  }
+
+  body { background: var(--paper); color: var(--ink); }
+  .brand-mark { background: #303a2b; }
+  .brand-mark span:nth-child(4) { background: #a69470; }
+  .install-button { color: #d3dfb8; background: #303a29; }
+  .settings-card {
+    border-color: rgba(220, 230, 205, .08);
+    box-shadow: 0 8px 26px rgba(0, 0, 0, .18);
+  }
+  .photo-icon { color: #c2d2a0; background: #34402c; }
+  .layout-icon { color: #d0b99a; background: #3b3329; }
+  .timer-icon { color: #d0baa7; background: #3b322d; }
+  .overlay-icon { color: #b7c8d8; background: #2d3940; }
+  .count-pill { color: #b4bba8; background: #30352d; }
+  .photo-summary { background: #292e25; }
+  .empty-photo { border-color: #59624e; background: #394331; }
+  .empty-photo-front { background: #454a3b; }
+  .empty-photo-front span { background: #78896a; }
+  .thumbnail-strip img { background: #30352d; }
+  .button-secondary {
+    color: #d0d9c0;
+    background: #30372b;
+    border-color: #414a38;
+  }
+  .button-secondary:hover { background: #394332; }
+  .icon-button {
+    color: #c1b4a4;
+    background: #292d26;
+    border-color: #3d4038;
+  }
+  .segmented-control { background: #2b3028; }
+  .segment { color: #aeb5a3; }
+  .segment.is-selected {
+    color: #d4e1b5;
+    background: #414a37;
+    box-shadow: 0 2px 7px rgba(0, 0, 0, .22);
+  }
+  .select-wrap { background: #2b3028; }
+  .select-wrap select { color: #d4dcc8; }
+  .toggle-symbol { color: #c7b99b; background: #39352c; }
+  .weather-symbol { color: #d2bd83; background: #3c392a; }
+  .switch { background: #4a5045; }
+  .row-divider { background: #353a30; }
+  .toggle-row input:focus-visible + .switch { outline-color: #87976d; }
+  .start-button { background: #64764d; box-shadow: 0 8px 18px rgba(0, 0, 0, .24); }
+  .start-button:hover:not(:disabled) { background: #71865a; }
+  .start-button:disabled { background: #484f40; color: #c0c5b7; }
+  .setup-footer { color: #858d7b; }
+}
