@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#171815">
+  <meta name="description" content="Turn your screen into a beautiful digital photo frame.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Photo Frame">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+  <link rel="stylesheet" href="./styles.css">
+  <title>Photo Frame</title>
+</head>
+<body>
+  <main id="setupScreen" class="setup-screen">
+    <header class="topbar">
+      <div class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+      <div class="brand-copy">
+        <p class="eyebrow">A little gallery for your screen</p>
+        <h1>Photo Frame</h1>
+      </div>
+      <button id="installButton" class="install-button" type="button" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4-4m-4 4-4-4M5 17v3h14v-3"/></svg>
+        Install
+      </button>
+    </header>
+
+    <section class="intro">
+      <p class="intro-kicker">Make a moment of it</p>
+      <h2>Turn your device into<br><em>a living photo frame.</em></h2>
+      <p class="intro-text">Choose your photos, settle on a layout, and let the memories rotate.</p>
+    </section>
+
+    <section class="settings-card photos-card" aria-labelledby="photosHeading">
+      <div class="section-heading">
+        <div class="section-icon photo-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><rect x="3" y="4" width="15" height="15" rx="2"/><path d="m5 16 4-4 3 3 2-2 2 2M8 8h.01"/><path d="M18 8h3v12H8v-1"/></svg>
+        </div>
+        <div>
+          <p class="section-kicker">Your collection</p>
+          <h3 id="photosHeading">Photos</h3>
+        </div>
+        <span id="photoCount" class="count-pill">0 photos</span>
+      </div>
+
+      <div id="photoSummary" class="photo-summary empty-summary">
+        <div class="empty-art" aria-hidden="true">
+          <div class="empty-photo empty-photo-back"></div>
+          <div class="empty-photo empty-photo-front"><span></span></div>
+        </div>
+        <div class="summary-copy">
+          <strong id="collectionTitle">No photos added yet</strong>
+          <span id="collectionDescription">Add individual images or import a whole folder.</span>
+        </div>
+      </div>
+      <div id="thumbnailStrip" class="thumbnail-strip" aria-label="Selected photo previews" hidden></div>
+
+      <div class="photo-actions">
+        <button id="addPhotosButton" class="button button-primary" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          Add photos
+        </button>
+        <button id="addFolderButton" class="button button-secondary" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6H10l2 2h7.5A1.5 1.5 0 0 1 21 9.5v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5z"/><path d="M12 11v6m-3-3h6"/></svg>
+          Import folder
+        </button>
+        <button id="clearPhotosButton" class="icon-button" type="button" aria-label="Remove all photos" title="Remove all photos" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6m4-6v6M6 7l1 14h10l1-14M9 7V4h6v3"/></svg>
+        </button>
+      </div>
+      <input id="photoFiles" type="file" accept="image/*" multiple hidden>
+      <input id="folderFiles" type="file" accept="image/*" multiple webkitdirectory directory hidden>
+      <p id="photoStatus" class="status-line" role="status" aria-live="polite">Photos stay on this device. Nothing is uploaded to a server.</p>
+    </section>
+
+    <div class="settings-grid">
+      <section class="settings-card" aria-labelledby="displayHeading">
+        <div class="section-heading compact-heading">
+          <div class="section-icon layout-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16M3 12h18"/></svg>
+          </div>
+          <div><p class="section-kicker">The arrangement</p><h3 id="displayHeading">Display</h3></div>
+        </div>
+        <div class="segmented-control" role="group" aria-label="Photo display mode">
+          <button class="segment is-selected" data-mode="single" type="button" aria-pressed="true">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="1.5"/><path d="m4 18 5-5 3 3 3-4 5 6"/></svg>
+            Single
+          </button>
+          <button class="segment" data-mode="mosaic" type="button" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><rect x="13" y="13" width="8" height="8" rx="1"/></svg>
+            Mosaic
+          </button>
+        </div>
+      </section>
+
+      <section class="settings-card" aria-labelledby="durationHeading">
+        <div class="section-heading compact-heading">
+          <div class="section-icon timer-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>
+          </div>
+          <div><p class="section-kicker">The rhythm</p><h3 id="durationHeading">Photo duration</h3></div>
+        </div>
+        <label class="select-wrap" for="durationSelect">
+          <span>Change every</span>
+          <select id="durationSelect">
+            <option value="60">1 minute</option>
+            <option value="120">2 minutes</option>
+            <option value="300">5 minutes</option>
+            <option value="600">10 minutes</option>
+            <option value="1800">30 minutes</option>
+          </select>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg>
+        </label>
+      </section>
+    </div>
+
+    <section class="settings-card overlays-card" aria-labelledby="overlaysHeading">
+      <div class="section-heading compact-heading">
+        <div class="section-icon overlay-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><rect x="3" y="4" width="13" height="15" rx="2"/><path d="M8 8h12a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H8"/></svg>
+        </div>
+        <div><p class="section-kicker">A little information</p><h3 id="overlaysHeading">Overlays</h3></div>
+      </div>
+      <label class="toggle-row">
+        <span class="toggle-copy"><span class="toggle-symbol">◷</span><span><strong>Time &amp; date</strong><small>Keep the clock in view</small></span></span>
+        <input id="showDateTime" type="checkbox" checked><span class="switch" aria-hidden="true"></span>
+      </label>
+      <div class="row-divider"></div>
+      <label class="toggle-row">
+        <span class="toggle-copy"><span class="toggle-symbol weather-symbol">☀</span><span><strong>Weather</strong><small>Current conditions near you</small></span></span>
+        <input id="showWeather" type="checkbox"><span class="switch" aria-hidden="true"></span>
+      </label>
+      <p class="permission-note">Weather uses your device location and the Open-Meteo weather service. Your location is not stored.</p>
+    </section>
+
+    <button id="startButton" class="start-button" type="button" disabled>
+      <span class="start-button-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 11 7-11 7z"/></svg></span>
+      <span><strong>Start Photo Frame</strong><small>Settle in and enjoy the show</small></span>
+      <svg class="start-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+    </button>
+    <footer class="setup-footer">
+      <span><i class="privacy-dot"></i>Private by design · Photos stay on your device</span>
+      <span id="offlineStatus">Checking offline support…</span>
+    </footer>
+  </main>
+
+  <section id="slideshowScreen" class="slideshow-screen" hidden aria-label="Photo slideshow">
+    <div id="stage" class="stage">
+      <div id="singleView" class="single-view">
+        <img id="photoA" class="photo-layer" alt="" draggable="false">
+        <img id="photoB" class="photo-layer" alt="" draggable="false">
+      </div>
+      <div id="mosaicView" class="mosaic-view" hidden></div>
+      <div class="stage-vignette" aria-hidden="true"></div>
+      <div class="overlay-row">
+        <div id="weatherOverlay" class="info-overlay weather-overlay" hidden>
+          <span id="weatherGlyph" class="weather-glyph" aria-hidden="true">☁</span>
+          <span class="weather-text"><strong id="temperature">--°</strong><small id="weatherCondition">Waiting for location</small></span>
+        </div>
+        <div class="overlay-spacer"></div>
+        <div id="clockOverlay" class="info-overlay clock-overlay" hidden>
+          <strong id="clockTime">--:--</strong>
+          <small id="clockDate"> </small>
+        </div>
+      </div>
+      <div id="frameControls" class="frame-controls" hidden>
+        <button id="exitButton" type="button" class="exit-button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m18 6-12 12M6 6l12 12"/></svg>
+          Exit Frame
+        </button>
+        <div class="frame-control-hint">Double-tap to skip · Tap to show controls</div>
+      </div>
+    </div>
+  </section>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="./app.js" defer></script>
+</body>
+</html>
